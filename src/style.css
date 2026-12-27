@@ -94,14 +94,7 @@ display: flex;
   clip-path: polygon(0 0, 82% 0, 100% 50%, 82% 100%, 0 100%);
   transition: transform 0.3s ease, filter 0.3s ease;
 }
-@keyframes navFloat {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
+
 
 .nav-links li {
   animation: navFloat 3.2s ease-in-out infinite;
@@ -230,7 +223,7 @@ background-image: url('/media/portfolio-main.svg');
     font-weight:400;
     margin: 0;
     gap: 0.6rem;
-    font-family: 'Handwritten';
+    font-family: 'Aston';
 }
 
 .info-box p{
@@ -269,7 +262,7 @@ background-image: url('/media/portfolio-main.svg');
   border-width: 2px;
   box-shadow: rgba(0, 0, 0, .2) 15px 28px 25px -18px;
   display: inline-block;
-  font-family: 'Handwritten';
+  font-family: 'Papernotes';
   text-decoration: none;
   transition: all 235ms ease-in-out;
   border-bottom-left-radius: 15px 255px;
@@ -305,6 +298,7 @@ background-image: url('/media/portfolio-main.svg');
 }
 
 .section-title{
+  font-family: 'Aston';
     text-align: center;
     font-size: 4rem;
     word-spacing: 2rem;
@@ -322,8 +316,6 @@ background-image: url('/media/portfolio-main.svg');
     position: relative;
   width: min(92%, 1000px);
   margin: 0 auto;
-  background: url(/media/pink-wallpaper.jpg);
-  box-shadow: rgba(0, 0, 0, .2) 15px 28px 25px -18px;
 }
 
 .grid{
@@ -562,9 +554,10 @@ background-image: url('/media/portfolio-main.svg');
 }
 
 .contact-title {
-  font-size: 1.875rem;
-  line-height: 2.25rem;
+  font-family: 'Aston';
+  font-size: 2rem;
   font-weight: 700;
+  margin-top: 10%;
 }
 
 .contact-description {
@@ -641,7 +634,6 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Section entrance animation */
 .section-reveal {
   opacity: 0;
   transform: translateY(28px);
@@ -828,6 +820,7 @@ html {
     linear-gradient(#0000000f 1px, transparent 1px) 0 0 / 24px 24px,
     linear-gradient(90deg, #0000000f 1px, transparent 1px) 0 0 / 24px 24px,
     #fffdf7;
+  
 }
 .ab-paper {
   position: absolute; inset: 7% 3% 5%; padding: 4cqw 5cqw;
@@ -835,15 +828,14 @@ html {
 
 .ab-title { font-family:Aston; color:black; font-size: 4.5rem; }
 .ab-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 3cqw; width: 66%; }
-.ab-cols h3 { font-size: 2cqw; margin: 2cqw 0 .5cqw; }
+.ab-cols h3 { font-size: 2cqw; margin: 2cqw 0 .5cqw; font-family: 'Aston';font-weight: 100;}
 .ab-cols p { font-size: 1.2rem; margin-bottom: 2cqw; line-height: 1.4; }
-.ab-tags { display: flex; flex-wrap: wrap; gap: .5cqw; margin-bottom: 1.5cqw; }
-.ab-tags span { font-size: 1.1cqw; padding: .3cqw 1cqw; border: 2px solid #7b5ea7; border-radius: 99px; }
+.ab-tags { display: flex; flex-wrap: wrap; gap: .5cqw; margin-bottom: 1cqw; }
+.ab-tags span { font-size: 1.1cqw; padding: .3cqw 1cqw; border: 2px solid black; border-radius: 99px; }
 
-.ab-lanyard { position: absolute; right: 0; top: -12%; width: 32%; height: 105%; z-index: 10; }
+.ab-lanyard { position: absolute; right: 0; top: -13.8%; width: 32%; height: 100%; z-index: 10; }
 
 .ab-sticker { position: absolute; z-index: 20; aspect-ratio: 1; animation: ab-float 3s ease-in-out infinite; }
 .ab-sticker img, .ab-sticker span { width: 100%; height: 100%; object-fit: contain; transition: transform .2s; }
 .ab-sticker span { display: grid; place-items: center; background: #fff; border: 2px dashed #7b5ea7; border-radius: 50%; }
 .ab-sticker:hover > * { transform: scale(1.2) rotate(8deg); }
-@keyframes ab-float { 50% { transform: translateY(-8px) rotate(4deg); } }
