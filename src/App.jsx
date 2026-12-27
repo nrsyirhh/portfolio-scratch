@@ -1,18 +1,11 @@
-import "./style.css";
-import Hero from "./Hero";
-import CloudDivider from "./CloudDivider"; 
-import { useEffect, useState } from "react";
-import Lanyard from "./Lanyard";
-import AboutBook from "./AboutBook";
-
+import './style.css';
+import Hero from './Hero';
+import { useEffect } from "react";
 
 export default function App() {
-  const [activeSection, setActiveSection] = useState("home");
-
-  // 1) Parallax scroll variable + active nav highlight
   useEffect(() => {
+    // 1) Update CSS variable for the checkerboard parallax
     let rafId = null;
-
     const onScroll = () => {
       if (rafId) return;
       rafId = requestAnimationFrame(() => {
@@ -20,97 +13,81 @@ export default function App() {
           "--scroll-y",
           `${window.scrollY}px`
         );
-
-        const ids = ["home", "about", "education", "projects", "contact"];
-        const current = ids.find((id) => {
-          const el = document.getElementById(id);
-          if (!el) return false;
-          const rect = el.getBoundingClientRect();
-          return rect.top <= 180 && rect.bottom > 180;
-        });
-        if (current) setActiveSection(current);
-
         rafId = null;
       });
     };
-
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (rafId) cancelAnimationFrame(rafId);
-    };
-  }, []);
-
-    // 2) Replayable section + staggered child reveal animations
-  useEffect(() => {
+    // 2) Animate sections as they scroll into view
     const sections = document.querySelectorAll(".section-reveal");
-    const targets = document.querySelectorAll(
-      "section .section-title, section .frame, section .grid-card, section .projects-card, section .contact-intro, section .form-group, section .submit-button"
-    );
-
-    targets.forEach((el, index) => {
-      el.classList.add("reveal-item");
-      const delay = (index % 3) * 90;
-      el.style.setProperty("--reveal-delay", `${delay}ms`);
-    });
-
-       const observer = new IntersectionObserver(
+    const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
-          } else {
-            entry.target.classList.remove("is-visible");
+            observer.unobserve(entry.target); // animate once
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
+      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
     );
 
     sections.forEach((sec) => observer.observe(sec));
-    targets.forEach((el) => observer.observe(el));
 
-    return () => observer.disconnect();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+      observer.disconnect();
+    };
   }, []);
-
-
+  
   return (
     <>
-      <header className="header">
-        <ul className="nav-links">
-          <li><a href="#home" className={activeSection === "home" ? "active" : ""}>Home</a></li>
-          <li><a href="#about" className={activeSection === "about" ? "active" : ""}>About</a></li>
-          <li><a href="#education" className={activeSection === "education" ? "active" : ""}>Education</a></li>
-          <li><a href="#projects" className={activeSection === "projects" ? "active" : ""}>Projects</a></li>
-          <li><a href="#contact" className={activeSection === "contact" ? "active" : ""}>Contact</a></li>
-        </ul>
-      </header>
+    <header className="header">
+    <ul className="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+    </header>
 
-      <div id="home">
-        <Hero />
-      </div>
 
-        <AboutBook>
-             <div style={{ width: "100%", height: "540px", position: "relative" }}>
-          <div className="about-lanyard-slot">
-  <Lanyard
-    frontImage="/media/front-lanyard.svg"
-    backImage="/media/card-back.png"
-    strapImage="/media/pink-paper.avif"
-    cornerRadius={0.15}
-    finish="matte"
-    anchor="center"
-    strapLength={1.0}
-    size={0.5}
-  />
-</div>
+      <Hero />
+
+      <section id="about" className="about">
+        <div className="frame">
+          <div className="about-container">
+            <div className="info-box">
+              <div className="text">
+                <h2>Hi, I am</h2>
+                <h1>Insyirah Zaini</h1>
+                <p>
+                  Lorem Ipsum is simply dummy text of essentially unchanged. It
+                  was popularised thanks to these sheets and more recently with
+                  desktop publishing software like Aldus PageMaker and Microsoft
+                  Word including versions of Lorem Ipsum.
+                </p>
+              </div>
+
+              <div className="actions">
+                <div className="socials">
+                  <i className="fa-brands fa-github-alt"></i>
+                  <i className="fa-brands fa-linkedin-in"></i>
+                  <i className="fa-solid fa-envelope"></i>
+                </div>
+                <div className="btn-group">
+                  <div className="info-btn">Download CV</div>
+                </div>
+              </div>
+            </div>
           </div>
-        </AboutBook>
+        </div>
+      </section>
 
-
-      <section id="education" className="Education section-reveal">
+      <section id="education" className="Education">
         <h2 className="section-title">Education</h2>
 
         <div className="education-info">
@@ -150,9 +127,8 @@ export default function App() {
           </div>
         </div>
       </section>
-      <CloudDivider />
 
-      <section id="projects" className="Projects section-reveal">
+      <section id="projects" className="Projects">
         <h2 className="section-title">Recent Projects</h2>
 
         <div className="projects-grid">
@@ -217,9 +193,8 @@ export default function App() {
           </div>
         </div>
       </section>
-      <CloudDivider />
 
-      <section id="contact" className="contact section-reveal">
+      <section id="contact" className="contact">
         <div className="contact-intro">
           <h2 className="contact-title">Get in Touch</h2>
         </div>
@@ -257,7 +232,6 @@ export default function App() {
           </div>
         </form>
       </section>
-      <CloudDivider />
     </>
   );
 }
