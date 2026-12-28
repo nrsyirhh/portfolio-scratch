@@ -844,3 +844,20 @@ html {
 .ab-sticker img, .ab-sticker span { width: 100%; height: 100%; object-fit: contain; transition: transform .2s; }
 .ab-sticker span { display: grid; place-items: center; background: #fff; border: 2px dashed #7b5ea7; border-radius: 50%; }
 .ab-sticker:hover > * { transform: scale(1.2) rotate(8deg); }
+.projects-card, .proj-body { min-width: 0; }
+.proj-photo { position: relative; overflow: hidden; }
+.proj-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.proj-name { overflow: hidden; white-space: nowrap; }
+.title-still, .title-move { display: inline-block; }
+.title-move { animation: title-scroll 4s ease-in-out infinite alternate; }
+
+@keyframes title-scroll {
+  0%, 15% { transform: translateX(0); }
+  85%, 100% { transform: translateX(calc(-1 * var(--dist))); }
+}

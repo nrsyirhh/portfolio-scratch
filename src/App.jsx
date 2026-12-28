@@ -1,6 +1,6 @@
 import './style.css';
 import Hero from './Hero';
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import CloudDivider from './CloudDivider';
 import Lanyard from './Lanyard';
 import AboutBook from './AboutBook';
@@ -8,6 +8,31 @@ import MusicPlayer from './MusicPlayer';
 import projects from "./data/projects.json";
 import education from "./data/education.json";
 
+function ScrollTitle({ text }) {
+  const box = useRef(null);
+  const [distance, setDistance] = useState(0);
+
+  useEffect(() => {
+    const measure = () => {
+      const el = box.current;
+      if (!el) return;
+      const style = getComputedStyle(el);
+      const space = el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      setDistance(Math.max(0, el.firstChild.offsetWidth - space));
+    };
+    document.fonts.ready.then(measure);
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [text]);
+
+  return (
+    <div className="proj-name" ref={box}>
+      <span className={distance ? "title-move" : "title-still"} style={{ "--dist": `${distance}px` }}>
+        {text}
+      </span>
+    </div>
+  );
+}
 export default function App() {
   const [activeSection, setActiveSection] = useState("home");
 
@@ -132,12 +157,13 @@ export default function App() {
           {projects.items.map((p, i) => (
             <div className="projects-card" key={i}>
               <div className="proj-photo">
+                {p.image && <img className="proj-img" src={p.image} alt={p.title} />}
                 <div className="proj-photo-num">{String(i + 1).padStart(2, "0")}</div>
                 <div className="proj-status-badge">● {p.status}</div>
               </div>
               <div className="proj-body">
                 <div className="proj-handle">{p.stack}</div>
-                <div className="proj-name">{p.title}</div>
+                <ScrollTitle text={p.title} />
                 <div className="proj-bio">{p.description}</div>
               </div>
               <div className="proj-stats">

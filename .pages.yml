@@ -1,3 +1,6 @@
+media:
+  input: public/media
+  output: /media
 content:
   - name: projects
     label: Projects
@@ -10,6 +13,7 @@ content:
         type: object
         list: true
         fields:
+          - { name: image, label: Image, type: image }
           - { name: title, label: Title, type: string }
           - name: status
             label: Status
