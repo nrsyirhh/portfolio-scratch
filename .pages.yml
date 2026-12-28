@@ -39,6 +39,7 @@ content:
         type: object
         list: true
         fields:
+          - { name: logo, label: Logo, type: image }
           - { name: school, label: School, type: string }
           - { name: course, label: Course, type: string }
           - { name: description, label: Description, type: text }

@@ -183,12 +183,15 @@ export default function App() {
         <div className="education-info">
           <div className="grid">
             {education.items.map((e, i) => (
-              <div className="grid-card" key={i}>
-                <h2>{e.school}</h2>
-                <h3>{e.course}</h3>
-                <p>{e.description}</p>
-              </div>
-            ))}
+               <div className="grid-card edu-card" key={i}>
+                {e.logo && <img className="edu-logo" src={e.logo} alt={`${e.school} logo`} />}
+                <div>
+                   <h2>{e.school}</h2>
+                   <h3>{e.course}</h3>
+                   <p>{e.description}</p>
+                   </div>
+                   </div>
+                  ))}
           </div>
         </div>
       </section>

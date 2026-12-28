@@ -318,6 +318,8 @@ background-image: url('/media/portfolio-main.svg');
   width: min(92%, 1000px);
   margin: 0 auto;
 }
+.edu-card { display: flex; align-items: center; gap: 16px; text-align: left; }
+.edu-logo { width: 72px; height: 72px; object-fit: contain; flex-shrink: 0; }
 
 .grid{
     display: grid;
