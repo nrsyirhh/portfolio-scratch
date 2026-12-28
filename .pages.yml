@@ -43,3 +43,22 @@ content:
           - { name: school, label: School, type: string }
           - { name: course, label: Course, type: string }
           - { name: description, label: Description, type: text }
+
+  - name: gallery
+    label: Gallery
+    type: file
+    path: src/data/gallery.json
+    format: json
+    fields:
+      - name: items
+        label: Albums
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: details, label: Details, type: rich-text }
+          - name: photos
+            label: Photos
+            type: image
+            options:
+              multiple: true

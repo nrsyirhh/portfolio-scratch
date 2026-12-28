@@ -9,6 +9,8 @@ import AboutBook from './AboutBook';
 import MusicPlayer from './MusicPlayer';
 import projects from "./data/projects.json";
 import education from "./data/education.json";
+import gallery from "./data/gallery.json";
+import FlowGallery from './FlowGallery';
 
 
 function ScrollTitle({ text }) {
@@ -75,7 +77,12 @@ function ProjectModal({ project: p, onClose }) {
     </div>
   );
 }
+const stickers = [
+  { img: "/media/logo.svg", link: "", x: 93, y: 5, w: 15 },
+];
 
+
+//this is the starting
 export default function App() {
   const [activeSection, setActiveSection] = useState("home");
   const [selected, setSelected] = useState(null);
@@ -92,7 +99,7 @@ export default function App() {
           `${window.scrollY}px`
         );
 
-        const ids = ["home", "about", "education", "projects", "contact"];
+        const ids = ["home", "about", "education", "projects", "volunteer","contact"];
         const current = ids.find((id) => {
           const el = document.getElementById(id);
           if (!el) return false;
@@ -155,13 +162,30 @@ export default function App() {
           <li><a href="#about" className={activeSection === "about" ? "active" : ""}>About</a></li>
           <li><a href="#education" className={activeSection === "education" ? "active" : ""}>Education</a></li>
           <li><a href="#projects" className={activeSection === "projects" ? "active" : ""}>Projects</a></li>
+          <li><a href="#volunteer" className={activeSection === "volunteer" ? "active" : ""}>Leadership</a></li>
           <li><a href="#contact" className={activeSection === "contact" ? "active" : ""}>Contact</a></li>
         </ul>
+        
       </header>
 
-      <div id="home">
-        <Hero />
-      </div>
+<div id="home">
+  <Hero />
+  {stickers.map((s, i) => {
+    const Tag = s.link ? "a" : "div";
+    return (
+      <Tag
+        key={i}
+        className="sticker"
+        href={s.link || undefined}
+        target={s.link ? "_blank" : undefined}
+        rel={s.link ? "noopener noreferrer" : undefined}
+        style={{ left: `${s.x}%`, top: `${s.y}%`, width: `${s.w}%` }}
+      >
+        <img src={s.img} alt="" />
+      </Tag>
+    );
+  })}
+</div>
 
 <AboutBook>
   <Lanyard
@@ -222,6 +246,12 @@ export default function App() {
             </div>
           ))}
         </div>
+      </section>
+      <CloudDivider />
+
+       <section id="volunteer" className="volunteer section-reveal">
+        <h2 className="section-title">Leadership & Volunteering</h2>
+        <FlowGallery items={gallery.items} />
       </section>
       <CloudDivider />
 
