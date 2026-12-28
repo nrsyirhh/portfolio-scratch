@@ -44,6 +44,9 @@ export default function AboutBook({ children }) {
                 <span>Python</span>
                 <span>PowerBI</span>
                 <span>Excel</span>
+                <span>Visual Basic</span>
+                <span>MySQL</span>
+                <span>Figma</span>
               </div>
 
               <h3 className="ab-socials-title">Social Media</h3>
