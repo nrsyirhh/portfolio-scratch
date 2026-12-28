@@ -1,13 +1,13 @@
 const stickers = [
-  { img: "/media/star.png", link: "", x: -10, y: -15, w: 20 },  
-  { img: "/media/receiptify.png", link: "", x: -8, y: 25, w: 15 },  
-  { img: "/media/bunga.png", link: "", x: 92, y: 1, w: 15 }, 
-  { img: "/media/letter.png", link: "", x: 88, y: -15,  w: 15},  
+  { img: "/media/star.png", link: "", x: -10, y: -15, w: 20 },
+  { img: "/media/receiptify.png", link: "", x: -8, y: 25, w: 15 },
+  { img: "/media/bunga.png", link: "", x: 92, y: 1, w: 15 },
+  { img: "/media/letter.png", link: "", x: 88, y: -15, w: 15 },
   { img: "/media/holostars.png", link: "", x: 10, y: -5, w: 8 },
-  { img: "/media/smiski.png", link: "", x: 15, y: 77, w: 8 },  
-  { img: "/media/earphone.png", link: "", x: -12,  y: 75, w: 20 },  
-  { img: "/media/floral.png", link: "", x: 88, y: 76, w: 18 },  
-  { img: "/media/filepin.png", link: "", x: 45, y: -15, w: 11},  
+  { img: "/media/smiski.png", link: "", x: 15, y: 77, w: 8 },
+  { img: "/media/earphone.png", link: "", x: -12, y: 75, w: 20 },
+  { img: "/media/floral.png", link: "", x: 88, y: 76, w: 18 },
+  { img: "/media/filepin.png", link: "", x: 45, y: -15, w: 11 },
 ];
 
 export default function AboutBook({ children }) {
@@ -18,17 +18,74 @@ export default function AboutBook({ children }) {
           <h2 className="ab-title">About Me</h2>
           <div className="ab-cols">
             <div>
-              <h3> Nur Insyirah Zaini </h3>
-              <p>I'm someone who enjoys learning new things, figuring out how things work, and turning ideas into something meaningful. I believe some of the best lessons come from experiences outside the classroom, too. I'm  always looking for opportunities to grow. XOXO </p>
-               <a className="info-btn" href="/cv.pdf" download>Download CV</a>
-              </div>
-              <div><h3>Technical Skills </h3>
-              
-              <div className="ab-tags">
-                <span>HTML</span><span>CSS</span><span>JS</span><span>React</span><span>Canva</span><span>C#</span><span>C++</span><span>Python</span><span>PowerBI</span><span>Excel</span>
-                
-              </div> </div>
+              <h3>Nur Insyirah Zaini</h3>
+              <p>
+                I&apos;m someone who enjoys learning new things, figuring out how
+                things work, and turning ideas into something meaningful. I
+                believe some of the best lessons come from experiences outside
+                the classroom, too. I&apos;m always looking for opportunities to
+                grow. XOXO
+              </p>
+              <a className="info-btn" href="/cv.pdf" download>
+                Download CV
+              </a>
+            </div>
 
+            <div>
+              <h3>Technical Skills</h3>
+              <div className="ab-tags">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JS</span>
+                <span>React</span>
+                <span>Canva</span>
+                <span>C#</span>
+                <span>C++</span>
+                <span>Python</span>
+                <span>PowerBI</span>
+                <span>Excel</span>
+              </div>
+
+              <h3 className="ab-socials-title">Social Media</h3>
+              <div className="ab-tags ab-socials">
+                <a
+                  href="https://instagram.com/nrsyirhh"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                >
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                  </svg>
+                </a>
+
+                <a
+                  href="https://linkedin.com/in/nrsyirhh"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                >
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                    <rect x="2" y="9" width="4" height="12" />
+                    <circle cx="4" cy="4" r="2" />
+                  </svg>
+                </a>
+
+                <a
+                  href="https://github.com/nrsyirhh"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                >
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                  </svg>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -39,9 +96,14 @@ export default function AboutBook({ children }) {
             key={i}
             className="ab-sticker"
             href={s.link || undefined}
-            target="_blank"
-            rel="noreferrer"
-            style={{ left: `${s.x}%`, top: `${s.y}%`, width: `${s.w}%`, animationDelay: `${i * 0.2}s` }}
+            target={s.link ? "_blank" : undefined}
+            rel={s.link ? "noreferrer" : undefined}
+            style={{
+              left: `${s.x}%`,
+              top: `${s.y}%`,
+              width: `${s.w}%`,
+              animationDelay: `${i * 0.2}s`,
+            }}
           >
             {s.img ? <img src={s.img} alt="" /> : <span>{i + 1}</span>}
           </a>

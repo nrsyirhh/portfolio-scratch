@@ -871,12 +871,35 @@ html {
 .ab-tags { display: flex; flex-wrap: wrap; gap: .5cqw; margin-bottom: 1cqw; }
 .ab-tags span { font-size: 1.1cqw; padding: .3cqw 1cqw; border: 2px solid black; border-radius: 99px; }
 
+.ab-socials-title {
+  margin-top: 1.1rem;
+}
+
+.ab-tags a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  border: 1.5px solid #222;
+  border-radius: 999px;
+  color: #222;
+  background: transparent;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.ab-tags a:hover {
+  transform: translateY(-2px);
+  background: #fde4ec;
+}
+
 .ab-lanyard { position: absolute; right: 0; top: -13.8%; width: 32%; height: 100%; z-index: 10; }
 
 .ab-sticker { position: absolute; z-index: 20; aspect-ratio: 1; animation: ab-float 3s ease-in-out infinite; }
 .ab-sticker img, .ab-sticker span { width: 100%; height: 100%; object-fit: contain; transition: transform .2s; }
 .ab-sticker span { display: grid; place-items: center; background: #fff; border: 2px dashed #7b5ea7; border-radius: 50%; }
 .ab-sticker:hover > * { transform: scale(1.2) rotate(8deg); }
+
 .projects-card, .proj-body { min-width: 0; }
 .proj-photo { position: relative; overflow: hidden; }
 .proj-img {
