@@ -9,6 +9,16 @@
       "features": "4",
       "year": "2026",
       "link": "https://your-link.com"
+    },
+    {
+      "title": "GEPUKPREP AI",
+      "status": "COMPLETED",
+      "stack": "PYTHON",
+      "description": "TEST",
+      "members": "AMALIA",
+      "features": "JDKN",
+      "year": "2026",
+      "link": "gepukprep.vercel.app"
     }
   ]
 }
