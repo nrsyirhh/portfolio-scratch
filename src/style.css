@@ -318,8 +318,35 @@ background-image: url('/media/portfolio-main.svg');
   width: min(92%, 1000px);
   margin: 0 auto;
 }
-.edu-card { display: flex; align-items: center; gap: 16px; text-align: left; }
-.edu-logo { width: 72px; height: 72px; object-fit: contain; flex-shrink: 0; }
+
+.grid-card.edu-card {
+  display: grid;
+  grid-template-columns: clamp(120px, 16vw, 190px) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  text-align: left;
+}
+.grid-card.edu-card .edu-logo {
+  width: 100%;
+  max-height: 170px;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+.grid-card.edu-card > div { flex: 1; min-width: 0; }
+.grid-card.edu-card h2 {
+  font-size: 34px;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+.grid-card.edu-card h3 { font-weight: bold; margin-bottom: 8px; }
+.grid-card.edu-card p { white-space: pre-line; }
+
+@media (max-width: 600px) {
+  .grid-card.edu-card { gap: 12px; }
+  .grid-card.edu-card .edu-logo { width: 120px; height: 120px; }
+  .grid-card.edu-card h2 { font-size: 26px; }
+}
 
 .grid{
     display: grid;
