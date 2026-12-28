@@ -265,7 +265,7 @@ export default function App() {
           action="https://api.web3forms.com/submit"
           method="POST"
         >
-          <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE" />
+          <input type="hidden" name="access_key" value="7b2cd343-8418-4dad-88e6-598dbdce70fa" />
           <input type="hidden" name="subject" value="New Contact Form Submission from Web3Forms" />
           <input type="hidden" name="from_name" value="My Website" />
 
