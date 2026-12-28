@@ -1,12 +1,15 @@
 import './style.css';
 import Hero from './Hero';
 import { useEffect, useState, useRef } from "react";
+import Markdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import CloudDivider from './CloudDivider';
 import Lanyard from './Lanyard';
 import AboutBook from './AboutBook';
 import MusicPlayer from './MusicPlayer';
 import projects from "./data/projects.json";
 import education from "./data/education.json";
+
 
 function ScrollTitle({ text }) {
   const box = useRef(null);
@@ -56,7 +59,9 @@ function ProjectModal({ project: p, onClose }) {
           <p className="modal-year">{p.year} · {p.status}</p>
           <h2 className="modal-title">{p.title}</h2>
           <div className="modal-pill">&gt; {p.stack}</div>
-          <p className="modal-text">{p.details || p.description}</p>
+          <div className="modal-text">
+            <Markdown remarkPlugins={[remarkGfm]}>{p.details || p.description}</Markdown>
+            </div>
           {p.link && (
             <a className="modal-btn" href={p.link} target="_blank" rel="noopener noreferrer">View Project ↗</a>
           )}

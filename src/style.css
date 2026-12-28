@@ -30,10 +30,6 @@ font-family: 'Aston';
     list-style: none;
 }
 
-
-
-
-
 body{
 width: 100%;
   height: 100%;
@@ -865,8 +861,8 @@ button.proj-btn { width: 100%; cursor: pointer; font-family: inherit; border-wid
 
 .modal-bg { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 16px; background: rgba(0,0,0,.55); }
 .modal {
-  position: relative; display: grid; grid-template-columns: 1fr 140px; gap: 24px;
-  width: min(640px, 100%); max-height: 90vh; overflow-y: auto; padding: 56px 32px 32px;
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 140px; grid-template-rows: minmax(0, 1fr); gap: 24px;
+  width: min(920px, 100%); height: 88vh; overflow: hidden; padding: 56px 32px 32px;
   border: 2px solid #111; border-radius: 18px; color: #111; text-align: left;
   background: #f8f5ec url("/media/pink-paper.avif") center / cover;
 }
@@ -874,15 +870,27 @@ button.proj-btn { width: 100%; cursor: pointer; font-family: inherit; border-wid
 .modal-dots button, .modal-dots span { width: 20px; height: 20px; padding: 0; border: 2px solid #111; border-radius: 50%; background: #ff5f57; font-size: 10px; cursor: pointer; }
 .modal-dots span:nth-of-type(1) { background: #febc2e; }
 .modal-dots span:nth-of-type(2) { background: #28c840; }
+
+.modal-main { overflow-y: auto; min-height: 0; padding-right: 12px; scrollbar-width: thin; }
+.modal-img { width: 100%; height: 220px; object-fit: cover; border: 2px solid #111; border-radius: 12px; margin-bottom: 16px; }
 .modal-year { letter-spacing: 4px; }
-.modal-title { font-size: clamp(32px, 7vw, 56px); line-height: 1.1; margin: 12px 0; }
+.modal-title { font-size: clamp(26px, 4vw, 38px); line-height: 1.1; margin: 12px 0; }
 .modal-pill { padding: 14px; border: 2px solid #111; border-radius: 12px; background: #dbeafa; }
-.modal-text { white-space: pre-line; margin: 20px 0; }
 .modal-btn { display: inline-block; padding: 14px 28px; border-radius: 999px; background: #111; color: #fff; text-decoration: none; }
 .modal-side { border-left: 1px solid #111; padding-left: 16px; }
 .modal-side p { padding-bottom: 8px; margin-bottom: 24px; border-bottom: 3px solid #f48fb1; }
 
+.modal-text { margin: 20px 0; font-family: system-ui, sans-serif; font-size: 15px; line-height: 1.7; }
+.modal-text h1, .modal-text h2, .modal-text h3 { font-size: 18px; margin: 20px 0 8px; }
+.modal-text p, .modal-text ul, .modal-text ol { margin-bottom: 12px; }
+.modal-text ul, .modal-text ol { padding-left: 22px; }
+.modal-text img { max-width: 100%; }
+.modal-text pre { overflow-x: auto; padding: 12px; background: #eee; border-radius: 8px; }
+.modal-text table { border-collapse: collapse; }
+.modal-text th, .modal-text td { border: 1px solid #111; padding: 6px 10px; }
+
 @media (max-width: 600px) {
-  .modal { grid-template-columns: 1fr; }
+  .modal { grid-template-columns: 1fr; grid-template-rows: none; overflow-y: auto; }
+  .modal-main { overflow: visible; }
   .modal-side { border-left: 0; padding-left: 0; }
 }
