@@ -19,7 +19,7 @@ content:
             label: Status
             type: select
             options:
-              values: [LIVE, COMPLETED]
+              values: [LIVE, COMPLETED, ONGOING]
           - { name: stack, label: Tech stack, type: string }
           - { name: description, label: Description, type: text }
           - { name: details, label: Full details, type: rich-text }

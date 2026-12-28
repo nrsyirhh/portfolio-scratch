@@ -867,9 +867,9 @@ button.proj-btn { width: 100%; cursor: pointer; font-family: inherit; border-wid
   background: #f8f5ec url("/media/pink-paper.avif") center / cover;
 }
 .modal-dots { position: absolute; top: 16px; right: 16px; display: flex; gap: 8px; }
-.modal-dots button, .modal-dots span { width: 20px; height: 20px; padding: 0; border: 2px solid #111; border-radius: 50%; background: #ff5f57; font-size: 10px; cursor: pointer; }
 .modal-dots span:nth-of-type(1) { background: #febc2e; }
 .modal-dots span:nth-of-type(2) { background: #28c840; }
+.modal-dots button, .modal-dots span { width: 20px; height: 20px; padding: 0; border: 2px solid #111; border-radius: 50%; background: #ff5f57; font-size: 10px; cursor: pointer; }
 
 .modal-main { overflow-y: auto; min-height: 0; padding-right: 12px; scrollbar-width: thin; }
 .modal-img { width: 100%; height: 220px; object-fit: cover; border: 2px solid #111; border-radius: 12px; margin-bottom: 16px; }

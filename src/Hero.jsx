@@ -10,7 +10,7 @@ export default function Hero() {
   }, []);
 
   const goTo = (id) => {
-    if (dragged.current) return;   // it was a drag, not a click
+    if (dragged.current) return;   
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 

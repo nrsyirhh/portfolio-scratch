@@ -215,7 +215,7 @@ export default function App() {
                 <div className="pstat"><span className="psv">{p.features}</span><span className="psl">Features</span></div>
                 <div className="pstat"><span className="psv">{p.year}</span><span className="psl">Year</span></div>
               </div>
-              <button type="button" className="proj-btn" onClick={() => setSelected(p)}>VIEW DETAILS</button>
+              <button type="button" className="proj-btn" onClick={() => setSelected(p)}>View Details</button>
             </div>
           ))}
         </div>
