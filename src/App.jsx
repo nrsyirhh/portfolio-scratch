@@ -5,6 +5,8 @@ import CloudDivider from './CloudDivider';
 import Lanyard from './Lanyard';
 import AboutBook from './AboutBook';
 import MusicPlayer from './MusicPlayer';
+import projects from "./data/projects.json";
+import education from "./data/education.json";
 
 export default function App() {
   const [activeSection, setActiveSection] = useState("home");
@@ -106,43 +108,18 @@ export default function App() {
 </AboutBook>
 <CloudDivider />
 
-      <section id="education" className="Education section-reveal">
+           <section id="education" className="Education section-reveal">
         <h2 className="section-title">Education</h2>
 
         <div className="education-info">
           <div className="grid">
-            <div className="grid-card">
-              <h2>Universiti Teknologi PETRONAS</h2>
-              <h3>Bachelor in Computer Science</h3>
-              <p>
-                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Eaque
-                animi ducimus provident sint, mollitia, tenetur quisquam
-                accusantium incidunt odio necessitatibus maxime a asperiores
-                ipsum molestiae? Blanditiis dolorem unde doloribus tenetur?
-              </p>
-            </div>
-
-            <div className="grid-card">
-              <h2>Universiti Teknologi PETRONAS</h2>
-              <h3>Foundation in Computer Science</h3>
-              <p>
-                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Eaque
-                animi ducimus provident sint, mollitia, tenetur quisquam
-                accusantium incidunt odio necessitatibus maxime a asperiores
-                ipsum molestiae? Blanditiis dolorem unde doloribus tenetur?
-              </p>
-            </div>
-
-            <div className="grid-card">
-              <h2>Universiti Teknologi PETRONAS</h2>
-              <h3>Bachelor in Computer Science</h3>
-              <p>
-                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Eaque
-                animi ducimus provident sint, mollitia, tenetur quisquam
-                accusantium incidunt odio necessitatibus maxime a asperiores
-                ipsum molestiae? Blanditiis dolorem unde doloribus tenetur?
-              </p>
-            </div>
+            {education.items.map((e, i) => (
+              <div className="grid-card" key={i}>
+                <h2>{e.school}</h2>
+                <h3>{e.course}</h3>
+                <p>{e.description}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -152,65 +129,25 @@ export default function App() {
         <h2 className="section-title">Recent Projects</h2>
 
         <div className="projects-grid">
-          <div className="projects-card">
-            <div className="proj-photo">
-              <div className="proj-photo-num">01</div>
-              <div className="proj-status-badge">● LIVE</div>
-            </div>
-            <div className="proj-body">
-              <div className="proj-handle">Next.js · MongoDB</div>
-              <div className="proj-name">MOH<br />SISWA!</div>
-              <div className="proj-bio">
-                Mobile app for IPT students in Perak: volunteering, gigs and carpool.
+          {projects.items.map((p, i) => (
+            <div className="projects-card" key={i}>
+              <div className="proj-photo">
+                <div className="proj-photo-num">{String(i + 1).padStart(2, "0")}</div>
+                <div className="proj-status-badge">● {p.status}</div>
               </div>
-            </div>
-            <div className="proj-stats">
-              <div className="pstat"><span className="psv">3</span><span className="psl">Members</span></div>
-              <div className="pstat"><span className="psv">4</span><span className="psl">Features</span></div>
-              <div className="pstat"><span className="psv">2026</span><span className="psl">Year</span></div>
-            </div>
-            <a className="proj-btn" href="https://your-link.com" target="_blank" rel="noopener noreferrer">VIEW PROJECT</a>
-          </div>
-
-          <div className="projects-card">
-            <div className="proj-photo">
-              <div className="proj-photo-num">02</div>
-              <div className="proj-status-badge"> ● COMPLETED </div>
-            </div>
-            <div className="proj-body">
-              <div className="proj-handle">Next.js · MongoDB</div>
-              <div className="proj-name">MOH<br />SISWA!</div>
-              <div className="proj-bio">
-                Mobile app for IPT students in Perak: volunteering, gigs and carpool.
+              <div className="proj-body">
+                <div className="proj-handle">{p.stack}</div>
+                <div className="proj-name">{p.title}</div>
+                <div className="proj-bio">{p.description}</div>
               </div>
-            </div>
-            <div className="proj-stats">
-              <div className="pstat"><span className="psv">3</span><span className="psl">Members</span></div>
-              <div className="pstat"><span className="psv">4</span><span className="psl">Features</span></div>
-              <div className="pstat"><span className="psv">2026</span><span className="psl">Year</span></div>
-            </div>
-            <a className="proj-btn" href="https://your-link.com" target="_blank" rel="noopener noreferrer">VIEW PROJECT</a>
-          </div>
-
-          <div className="projects-card">
-            <div className="proj-photo">
-              <div className="proj-photo-num">03</div>
-              <div className="proj-status-badge">● LIVE</div>
-            </div>
-            <div className="proj-body">
-              <div className="proj-handle">Next.js · MongoDB</div>
-              <div className="proj-name">MOH<br />SISWA!</div>
-              <div className="proj-bio">
-                Mobile app for IPT students in Perak: volunteering, gigs and carpool.
+              <div className="proj-stats">
+                <div className="pstat"><span className="psv">{p.members}</span><span className="psl">Members</span></div>
+                <div className="pstat"><span className="psv">{p.features}</span><span className="psl">Features</span></div>
+                <div className="pstat"><span className="psv">{p.year}</span><span className="psl">Year</span></div>
               </div>
+              <a className="proj-btn" href={p.link} target="_blank" rel="noopener noreferrer">VIEW PROJECT</a>
             </div>
-            <div className="proj-stats">
-              <div className="pstat"><span className="psv">3</span><span className="psl">Members</span></div>
-              <div className="pstat"><span className="psv">4</span><span className="psl">Features</span></div>
-              <div className="pstat"><span className="psv">2026</span><span className="psl">Year</span></div>
-            </div>
-            <a className="proj-btn" href="https://your-link.com" target="_blank" rel="noopener noreferrer">VIEW PROJECT</a>
-          </div>
+          ))}
         </div>
       </section>
       <CloudDivider />

@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "school": "Universiti Teknologi PETRONAS",
+      "course": "Bachelor in Computer Science",
+      "description": "Write about your degree here."
+    },
+    {
+      "school": "Universiti Teknologi PETRONAS",
+      "course": "Foundation in Computer Science",
+      "description": "Write about your foundation here."
+    }
+  ]
+}
