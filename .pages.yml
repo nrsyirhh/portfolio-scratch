@@ -1,0 +1,39 @@
+content:
+  - name: projects
+    label: Projects
+    type: file
+    path: src/data/projects.json
+    format: json
+    fields:
+      - name: items
+        label: Projects
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - name: status
+            label: Status
+            type: select
+            options:
+              values: [LIVE, COMPLETED]
+          - { name: stack, label: Tech stack, type: string }
+          - { name: description, label: Description, type: text }
+          - { name: members, label: Members, type: string }
+          - { name: features, label: Features, type: string }
+          - { name: year, label: Year, type: string }
+          - { name: link, label: Project link, type: string }
+
+  - name: education
+    label: Education
+    type: file
+    path: src/data/education.json
+    format: json
+    fields:
+      - name: items
+        label: Education
+        type: object
+        list: true
+        fields:
+          - { name: school, label: School, type: string }
+          - { name: course, label: Course, type: string }
+          - { name: description, label: Description, type: text }
