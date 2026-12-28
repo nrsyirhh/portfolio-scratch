@@ -989,3 +989,10 @@ button.proj-btn { width: 100%; cursor: pointer; font-family: inherit; border-wid
 
 @keyframes flow { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .flow-track { animation: none; } }
+
+.home-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}

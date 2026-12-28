@@ -11,6 +11,7 @@ import projects from "./data/projects.json";
 import education from "./data/education.json";
 import gallery from "./data/gallery.json";
 import FlowGallery from './FlowGallery';
+import PixelSnow from "./PixelSnow";
 
 
 function ScrollTitle({ text }) {
@@ -170,6 +171,15 @@ export default function App() {
 
 <div id="home">
   <Hero />
+  <div className="home-snow">
+  <PixelSnow
+    color="#ffffff"
+    variant="snowflake"
+    density={0.3}
+    speed={0.8}
+    pixelSize={3}
+  />
+</div>
   {stickers.map((s, i) => {
     const Tag = s.link ? "a" : "div";
     return (
