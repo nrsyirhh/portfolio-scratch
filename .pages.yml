@@ -22,6 +22,7 @@ content:
               values: [LIVE, COMPLETED]
           - { name: stack, label: Tech stack, type: string }
           - { name: description, label: Description, type: text }
+          - { name: details, label: Full details, type: text }
           - { name: members, label: Members, type: string }
           - { name: features, label: Features, type: string }
           - { name: year, label: Year, type: string }

@@ -33,8 +33,47 @@ function ScrollTitle({ text }) {
     </div>
   );
 }
+
+function ProjectModal({ project: p, onClose }) {
+  useEffect(() => {
+    const onKey = (e) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [onClose]);
+
+  return (
+    <div className="modal-bg" onClick={onClose}>
+      <div className="modal" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-dots">
+          <button type="button" onClick={onClose} aria-label="Close">✕</button>
+          <span /><span />
+        </div>
+        <div className="modal-main">
+          <p className="modal-year">{p.year} · {p.status}</p>
+          <h2 className="modal-title">{p.title}</h2>
+          <div className="modal-pill">&gt; {p.stack}</div>
+          <p className="modal-text">{p.details || p.description}</p>
+          {p.link && (
+            <a className="modal-btn" href={p.link} target="_blank" rel="noopener noreferrer">View Project ↗</a>
+          )}
+        </div>
+        <div className="modal-side">
+          <p>{p.members} Members</p>
+          <p>{p.features} Features</p>
+          <p>{p.year}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const [activeSection, setActiveSection] = useState("home");
+  const [selected, setSelected] = useState(null);
 
   // 1) Parallax scroll variable + active nav highlight
   useEffect(() => {
@@ -171,7 +210,7 @@ export default function App() {
                 <div className="pstat"><span className="psv">{p.features}</span><span className="psl">Features</span></div>
                 <div className="pstat"><span className="psv">{p.year}</span><span className="psl">Year</span></div>
               </div>
-              <a className="proj-btn" href={p.link} target="_blank" rel="noopener noreferrer">VIEW PROJECT</a>
+              <button type="button" className="proj-btn" onClick={() => setSelected(p)}>VIEW DETAILS</button>
             </div>
           ))}
         </div>
@@ -216,6 +255,7 @@ export default function App() {
           </div>
         </form>
       </section>
+      {selected && <ProjectModal project={selected} onClose={() => setSelected(null)} />}
        <MusicPlayer src="/media/bgm.mp3" />
     </>
   );
