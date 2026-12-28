@@ -15,11 +15,16 @@ font-family: 'Aston';
     src: url('./fonts/Papernotes.otf');
 }
 
+@font-face {
+    font-family: 'Typewriter';
+    src: url('./fonts/JMH Typewriter.otf');
+}
+
 *{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: "Papernotes";
+    font-family: "Typewriter";
     text-decoration: none;
     scroll-behavior: smooth;
     list-style: none;
