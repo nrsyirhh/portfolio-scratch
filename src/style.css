@@ -1,23 +1,18 @@
 @import "tailwindcss";
 
 @font-face {
-    font-family: 'Handwritten';
-    src: url('./fonts/handwritten.otf');
+  font-family: "Aston";
+  src: url("./fonts/Aston.ttf") format("truetype");
 }
 
 @font-face {
-font-family: 'Aston';
-    src: url('./fonts/Aston.ttf');
+  font-family: "Papernotes";
+  src: url("./fonts/Papernotes.otf") format("opentype");
 }
 
 @font-face {
-    font-family: 'Papernotes';
-    src: url('./fonts/Papernotes.otf');
-}
-
-@font-face {
-    font-family: 'Typewriter';
-    src: url('./fonts/JMH Typewriter.otf');
+  font-family: "Handwritten";
+  src: url("./fonts/handwritten.otf") format("opentype");
 }
 
 *{
