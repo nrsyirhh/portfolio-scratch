@@ -3,7 +3,7 @@ import Hero from './Hero';
 import { useEffect, useState, useRef } from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import CloudDivider from './CloudDivider';
+import CloudDivider from './cloudDivider';
 import Lanyard from './Lanyard';
 import AboutBook from './AboutBook';
 import MusicPlayer from './MusicPlayer';
