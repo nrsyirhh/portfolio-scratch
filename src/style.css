@@ -15,11 +15,16 @@
   src: url("./fonts/handwritten.otf") format("opentype");
 }
 
+@font-face {
+  font-family: "JMH Typewriter";
+  src: url("./fonts/JMH JMH Typewriter.otf") format("opentype");
+}
+
 *{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: "Typewriter";
+    font-family: "JMH Typewriter";
     text-decoration: none;
     scroll-behavior: smooth;
     list-style: none;

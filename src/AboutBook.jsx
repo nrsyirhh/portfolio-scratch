@@ -1,13 +1,13 @@
 const stickers = [
-  { img: "/media/star.png", link: "", x: -10, y: -15, w: 20 },
-  { img: "/media/receiptify.png", link: "", x: -8, y: 25, w: 15 },
-  { img: "/media/bunga.png", link: "", x: 92, y: 1, w: 15 },
-  { img: "/media/letter.png", link: "", x: 88, y: -15, w: 15 },
-  { img: "/media/holostars.png", link: "", x: 10, y: -5, w: 8 },
-  { img: "/media/smiski.png", link: "", x: 15, y: 77, w: 8 },
-  { img: "/media/earphone.png", link: "", x: -12, y: 75, w: 20 },
-  { img: "/media/floral.png", link: "", x: 88, y: 76, w: 18 },
-  { img: "/media/filepin.png", link: "", x: 45, y: -15, w: 11 },
+  { img: "media/star.png", link: "", x: -10, y: -15, w: 20 },
+  { img: "media/receiptify.png", link: "", x: -8, y: 25, w: 15 },
+  { img: "media/bunga.png", link: "", x: 92, y: 1, w: 15 },
+  { img: "media/letter.png", link: "", x: 88, y: -15, w: 15 },
+  { img: "media/holostars.png", link: "", x: 10, y: -5, w: 8 },
+  { img: "media/smiski.png", link: "", x: 15, y: 77, w: 8 },
+  { img: "media/earphone.png", link: "", x: -12, y: 75, w: 20 },
+  { img: "media/floral.png", link: "", x: 88, y: 76, w: 18 },
+  { img: "media/filepin.png", link: "", x: 45, y: -15, w: 11 },
 ];
 
 export default function AboutBook({ children }) {
