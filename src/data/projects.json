@@ -1,21 +1,22 @@
 {
   "items": [
     {
-      "image": "/media/6e5ce23ac300898b3c3c85fa6090c176.jpg",
+      "image": "/media/moh-siswa.png",
       "title": "MOH SISWA!",
       "status": "LIVE",
       "stack": "Next.js · MongoDB",
-      "description": "Mobile app for IPT students in Perak: volunteering, gigs and carpool.",
+      "description": "Moh Siswa! is a Perak-focused student welfare and community platform built by Team Ate Kome to connect higher-education students with verified volunteering, part-time gigs, event sponsorships, and carpooling in one place. It pairs local gamification (Perak Point) and skill badges with practical campus-to-career tools so students can build real experience outside the lecture hall",
       "members": "3",
       "features": "4",
       "year": "2026",
       "link": "https://moh-siswa.vercel.app"
     },
     {
+      "image": "/media/gepukprep.png",
       "title": "GEPUKPREP AI",
       "status": "COMPLETED",
       "stack": "PYTHON",
-      "description": "TEST",
+      "description": "GepukPrep AI is a Artificial Intelligent assignment project which is a prototype artificial intelligence decision-support tool designed to help small food establishments estimate daily meal preparation volumes more reliably than intuition-based planning. The project uses Ayam Gepuk Pak Gendut in Seri Iskandar, Perak as a practical case study.",
       "members": "5",
       "features": "3",
       "year": "2026",
